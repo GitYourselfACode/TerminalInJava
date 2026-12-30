@@ -9,33 +9,44 @@ export default function CreateFile() {
     const [path, setPath] = useState("");
     const [input, setInput] = useState("");
 
-    function doSubmit(e) {
+    const frm = document.querySelector('#formSelector');
+
+    frm?.addEventListener('submit', e => doSubmit(e));
+
+    function doSubmit(e: any) {
+        console.log(typeof e);
         e.preventDefault();
         const theData= {
             name,
             path,
             input
         }
+        // console.log(theData.name);
+        // console.log(theData.path);
+        // console.log(theData.input);
     }
 
     return(
         <div>
-            <form>
+            <form id="formSelector">
                 <NameInput
                     value={name}
                     onChange={setName}
                     placeholder="myNewFile.txt"
-                />
+                    required={true}                />
                 <PathInput
                     value={path}
                     onChange={setPath}
                     placeholder="/home/myHomeName"
+                    label={"Add the path of the file where the new file should be created"}
+                    required={true}
                 />
                 <FormInput
                     value={input}
                     onChange={setInput}
                     placeholder="Add text if desired"
                 />
+                <button type="submit"> Creat File</button>
             </form>
         </div>
     )

@@ -1,13 +1,19 @@
+interface NameInputProps{
+    label? : string;
+    value : string;
+    onChange : (value : string) => void;
+    placeholder : string;
+    required : boolean;
+}
 
-
-export default function NameInput({
+function NameInput({
     label = "Name",
     value,
     onChange,
     placeholder,
     required = true
 
-                                  }) {
+                                  } : NameInputProps) {
 
     return (
         <div>
@@ -22,3 +28,4 @@ export default function NameInput({
         </div>
     );
 }
+export default NameInput

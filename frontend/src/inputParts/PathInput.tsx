@@ -1,13 +1,17 @@
-import {useState} from "react";
-
-
-export default function PathInput({
+interface PathInputProps{
+    label : string;
+    value : string;
+    onChange : (value : string) => void;
+    placeholder : string;
+    required : boolean;
+}
+function PathInput({
     label="DirectoryPath",
     value,
     onChange,
     placeholder="/home/exampleOwner",
     required=true
-                                  }) {
+                                  } : PathInputProps) {
 
     return(
         <div>
@@ -22,3 +26,4 @@ export default function PathInput({
         </div>
     );
 }
+export default PathInput
