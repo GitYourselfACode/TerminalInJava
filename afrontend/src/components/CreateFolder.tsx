@@ -1,6 +1,7 @@
 import {useState} from "react";
 import NameInput from "../inputParts/NameInput.tsx";
 import PathInput from "../inputParts/PathInput.tsx";
+import {SubmitContent} from "../Services/api.ts";
 
 
 export default function CreateFolder() {
@@ -10,9 +11,9 @@ export default function CreateFolder() {
 
     const frm = document.querySelector('#fromSelector');
 
-    frm?.addEventListener('submit', e => doSubmit(e));
+    frm?.addEventListener('submit', async e => await doSubmit(e));
 
-    function doSubmit(e : any){
+    async function doSubmit(e : any){
         e.preventDefault();
         // const formData = new FormData(frm);
         // const data = Object.fromEntries(formData)
@@ -20,7 +21,14 @@ export default function CreateFolder() {
             name,
             path
         }
-        console.log(theData);
+        try {
+            const response = await SubmitContent(JSON.stringify(theData));
+            console.log(response);
+        } catch (error) {
+            console.error(error);
+            console.log("There was an error");
+        }
+        //console.log(theData);
 
     }
 
