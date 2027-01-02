@@ -22,11 +22,11 @@ export default function CreateFolder() {
             path
         }
         try {
-            const response = await SubmitContent(JSON.stringify(theData));
+            const response = await SubmitContent(theData, "CreateFolder");
             console.log(response);
         } catch (error) {
             console.error(error);
-            console.log("There was an error");
+            console.log("There was a folder error");
         }
         //console.log(theData);
 

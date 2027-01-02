@@ -1,6 +1,7 @@
 import {useState} from "react";
 import NameInput from "../inputParts/NameInput.tsx";
 import PathInput from "../inputParts/PathInput.tsx";
+import {SubmitContent} from "../Services/api.ts";
 
 
 export default function MoveElement() {
@@ -13,12 +14,19 @@ export default function MoveElement() {
 
     frm?.addEventListener('click', e => doSubmit(e))
 
-    function doSubmit(e: any){
+    async function doSubmit(e: any){
         e.preventDefault();
         const theData={
             currPath,
             toPath,
             name
+        }
+        try {
+            const res = await SubmitContent(theData, "MoveElement");
+            console.log(res);
+        } catch (error) {
+            console.error(error);
+            console.log("There was a move error");
         }
     }
 

@@ -1,8 +1,9 @@
 
 
-export async function SubmitContent(content: string){
+export async function SubmitContent(content: object, endPoint: string){
+    const httpAddress = 'http://localhost:8080/api/' + endPoint;
     const response = await fetch(
-        'http://localhost:8080/api/submit',
+        httpAddress,
         {
             method: 'POST',
             headers: {
